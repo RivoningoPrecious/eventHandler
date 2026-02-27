@@ -16,6 +16,7 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "prepare-db-url": "node generate-env.js",
     "db:check": "npm run prepare-db-url && node scripts/db-check.js",
+    "db:migrate": "dotenv -e .env -- node scripts/run-migration.js",
     "migrate": "npm run prepare-db-url && dotenv -e .env -- prisma migrate dev",
     "start": "node server.js",
     "dev": "nodemon server.js",
@@ -35,6 +36,7 @@
     "joi": "^18.0.1",
     "jsonwebtoken": "^9.0.2",
     "multer": "^2.0.2",
+    "mysql2": "^3.18.2",
     "nodemailer": "^7.0.10",
     "pdfkit": "^0.17.2",
     "uuid": "^13.0.0"
